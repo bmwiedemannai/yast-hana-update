@@ -60,7 +60,7 @@ module HANAUpdater
       file_name = 'tmpl_' + basename + (Yast::UI.TextMode ? '_con' : '') + '.erb'
       full_path = data_file_path(file_name)
       unless @storage.key? file_name
-        template = ERB.new(read_file(full_path), nil, '-')
+        template = ERB.new(read_file(full_path), trim_mode: '-')
         @storage[file_name] = template
       end
       begin
